@@ -11,7 +11,8 @@ Class {
 	#instVars : [
 		'futuresCount',
 		'pendingsCount',
-		'successesCount'
+		'successesCount',
+		'pendingGate'
 	],
 	#category : #'GToolkit-Phlow-Examples-Views'
 }
@@ -1005,6 +1006,8 @@ GtPhlowColumnedListViewExamples >> columnTextFutureWithExecutionComputationScrip
 
 { #category : #'examples - text future' }
 GtPhlowColumnedListViewExamples >> columnTextFutureWithExecutionConfigurationViewForScripter [
+	"The computation waits until the pending view is used. Otherwise it may finish before the cell asks for the pending view, and the pending view is not used at all"
+
 	<gtExample>
 	^ GtPhlowView empty columnedList
 		title: 'column:textFuture: usage';
@@ -1012,11 +1015,13 @@ GtPhlowColumnedListViewExamples >> columnTextFutureWithExecutionConfigurationVie
 		column: 'x' number: [ :x | x ];
 		column: 'x**x (future)'
 			textFuture: [ :x :aRowIndex :aContext | 
+				pendingGate wait: 10 seconds.
 				futuresCount := futuresCount + 1.
 				x ** x ]
 			executionConfiguration: [ :aConfig | AsyncFutureExecutionConfiguration new ]
 			pending: [ :x :aRowIndex :aContext | 
 				pendingsCount := pendingsCount + 1.
+				pendingGate signal.
 				'...' asRopedText foreground: aContext theme button disabledTextColor ]
 			success: [ :aResult :aContext | 
 				successesCount := successesCount + 1.
@@ -1747,7 +1752,8 @@ GtPhlowColumnedListViewExamples >> initialize [
 	super initialize.
 	futuresCount := 0.
 	pendingsCount := 0.
-	successesCount := 0
+	successesCount := 0.
+	pendingGate := Semaphore new
 ]
 
 { #category : #helpers }
