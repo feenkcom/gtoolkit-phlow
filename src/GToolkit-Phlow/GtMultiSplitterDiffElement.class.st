@@ -39,7 +39,7 @@ GtMultiSplitterDiffElement >> initialize [
 	diffElement := GtDiffElement new
 			aptitude: GtDiffFlatAptitude;
 			vFitContentLimited;
-			beSmallSize;
+"			beSmallSize;"
 			moveButtonsToBottom.
 	self styler: BlTextNullStyler new.
 	self addChild: self makeDiffHolder as: #'diff-container'.
