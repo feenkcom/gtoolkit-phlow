@@ -95,7 +95,9 @@ GtMultiSplitterDiffElement >> onSelectedItemChanged [
 GtMultiSplitterDiffElement >> onSplittersChanged [
 	self assert: splitters size > 0 description: [ 'Splitters cannot be empty' ].
 
-	filterModel items: splitters label: #descriptionString.
+	filterModel
+		items: splitters
+		label: [ :aSplitter | aSplitter descriptionString ].
 	filterModel selectFirstItem.
 
 	splitters size = 1
