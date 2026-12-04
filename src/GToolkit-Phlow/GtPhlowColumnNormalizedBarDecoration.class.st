@@ -43,7 +43,7 @@ GtPhlowColumnNormalizedBarDecoration >> bounds [
 
 { #category : #accessing }
 GtPhlowColumnNormalizedBarDecoration >> color [
-	^ color ifNil: [ Color blue alpha: 0.15 ]
+	^ color ifNil: [ BrAntColors blue alpha: 0.3 ]
 ]
 
 { #category : #scripting }
