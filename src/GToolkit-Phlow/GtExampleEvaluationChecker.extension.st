@@ -1,7 +1,7 @@
 Extension { #name : #GtExampleEvaluationChecker }
 
 { #category : #'*GToolkit-Phlow' }
-GtExampleEvaluationChecker classSide >> processStackOverflowChecker [
+GtExampleEvaluationChecker class >> processStackOverflowChecker [
 	"Register process stack overflow checker for example evaluations.
 	
 	Note: This method is extension of {{gtPackage:GToolkit-Phlow}} because
