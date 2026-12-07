@@ -5,6 +5,17 @@ Class {
 }
 
 { #category : #examples }
+GtPhlowSameViewErrorSignalerExamples >> availableSignalersView [
+	<gtExample>
+	| view |
+	view := GtPhlowSameViewErrorSignaler gtAvailableSignalersFor: GtPhlowView empty.
+	self assert: view title equals: 'Available signalers'.
+	self assert: view questions isNotEmpty.
+	self assert: GtPhlowSameViewErrorSignaler availableSignalers isNotEmpty.
+	^ GtPhlowSameViewErrorSignaler
+]
+
+{ #category : #examples }
 GtPhlowSameViewErrorSignalerExamples >> basicFallback [
 	<gtExample>
 	| signaler exception |

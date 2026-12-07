@@ -11,7 +11,7 @@ Class {
 GtPhlowChangeClassesAndSubclassesInterestCondition >> isInterestingClass: anAffectedClass [
 	<return: #Boolean>
 	^ self superclasses anySatisfy: [ :eachClass | 
-		GtSystemUtility 
+		GtPhlowClassResolver 
 			isClass: anAffectedClass 
 			sameOrSubclassOf: eachClass ]
 ]

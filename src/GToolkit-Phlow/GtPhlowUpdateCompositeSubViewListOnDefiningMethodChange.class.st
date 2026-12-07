@@ -44,7 +44,7 @@ GtPhlowUpdateCompositeSubViewListOnDefiningMethodChange >> handleMethodAddedAnno
 	self ifItDoesNotHaveObservedClassDo: [ ^ self ]. 
 	(self pragmas anySatisfy: [ :eachSymbol |
 		aMethodAdded methodAdded hasPragmaNamed: eachSymbol ]) ifFalse: [ ^ self ].
-	(GtSystemUtility 
+	(GtPhlowClassResolver 
 		isClass: self observedClass
 		sameOrSubclassOf: aMethodAdded classAffected) ifFalse: [ ^ self ].
 	self contexts do: [ :eachContext | 
@@ -56,7 +56,7 @@ GtPhlowUpdateCompositeSubViewListOnDefiningMethodChange >> handleMethodRemovedAn
 	self hasContexts ifFalse: [ ^ self ].
 	(self pragmas anySatisfy: [ :eachSymbol |
 		aMethodRemoved methodRemoved hasPragmaNamed: eachSymbol ]) ifFalse: [ ^ self ].
-	(GtSystemUtility 
+	(GtPhlowClassResolver 
 		isClass: self observedClass
 		sameOrSubclassOf: aMethodRemoved classAffected) ifFalse: [ ^ self ].
 	self contexts do: [ :eachContext | 

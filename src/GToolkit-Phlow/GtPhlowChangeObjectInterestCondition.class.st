@@ -10,7 +10,7 @@ Class {
 { #category : #'api - testing' }
 GtPhlowChangeObjectInterestCondition >> isInterestingClass: anAffectedClass [
 	<return: #Boolean>
-	^ GtSystemUtility 
+	^ GtPhlowClassResolver 
 		isClass: self object class 
 		sameOrSubclassOf: anAffectedClass
 ]

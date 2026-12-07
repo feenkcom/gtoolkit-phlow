@@ -148,7 +148,7 @@ GtPhlowOverviewItem >> secureValue: aValuable [
 	self beComputedValue ]
 		on: Error
 		do: [ :anException | 
-			self value: (GtMagritteActionUtility freeze: anException).
+			self value: (GtPhlowErrorFreezer freeze: anException).
 			self beExceptionValue ]
 ]
 
