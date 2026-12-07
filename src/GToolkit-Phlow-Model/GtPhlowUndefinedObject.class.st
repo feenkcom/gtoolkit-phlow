@@ -28,6 +28,16 @@ GtPhlowUndefinedObject class >> default [
 	^ self uniqueInstance
 ]
 
+{ #category : #'gt - extensions' }
+GtPhlowUndefinedObject class >> gtInstanceButtonFor: anAction [
+	<gtClassAction>
+	^ anAction button
+		tooltip: 'Inspect unique instance';
+		priority: 10;
+		icon: BrGlamorousVectorIcons playinspect;
+		action: [ :aButton | aButton phlow spawnObject: self uniqueInstance]
+]
+
 { #category : #testing }
 GtPhlowUndefinedObject class >> hasUniqueInstance [
 

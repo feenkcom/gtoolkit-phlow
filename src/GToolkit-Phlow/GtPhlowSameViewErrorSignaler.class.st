@@ -41,6 +41,23 @@ GtPhlowSameViewErrorSignaler class >> current [
 	^ current ifNil: [ current := self pickSignaler ]
 ]
 
+{ #category : #'gt - extensions' }
+GtPhlowSameViewErrorSignaler class >> gtAvailableSignalersFor: aView [
+	<gtView>
+	<gtClassView>
+	^ aView columnedList
+		title: 'Available signalers';
+		priority: 10;
+		question: 'Which same-view error signalers are available, and in what priority order?';
+		items: [ self availableSignalers sorted: [ :a :b | a priority < b priority ] ];
+		actionUpdateButton;
+		column: 'Priority' text: #priority;
+		column: 'Signaler'
+			text: [ :provider | [ provider create ] on: Error do: [ :exception | exception ] ]
+			weight: 4;
+		send: [ :provider | [ provider create ] on: Error do: [ :exception | exception ] ]
+]
+
 { #category : #accessing }
 GtPhlowSameViewErrorSignaler class >> pickSignaler [
 	^ self pickSignalerFrom: self availableSignalers
