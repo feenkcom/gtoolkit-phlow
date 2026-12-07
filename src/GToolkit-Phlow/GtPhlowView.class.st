@@ -434,18 +434,15 @@ GtPhlowView >> basicOn: anObject perform: aMessageSymbol withArguments: aCollect
 	<return: #GtPhlowView>
 	<gtCollector>
 	| aPhlowView |
-	
 	aPhlowView := thisContext
-		object: anObject
-		perform: aMessageSymbol
-		withArguments: aCollectionOfArguments
-		inClass: anObject class.
-		
-	aPhlowView = self ifTrue: [
-		GtPhlowViewsCollectorSameViewError 
-			signalForViewSelector: aMessageSymbol
-			fromObject: anObject ].
-			
+			object: anObject
+			perform: aMessageSymbol
+			withArguments: aCollectionOfArguments
+			inClass: anObject class.
+	aPhlowView = self
+		ifTrue: [ GtPhlowSameViewErrorSignaler
+				signalForViewSelector: aMessageSymbol
+				fromObject: anObject ].
 	aPhlowView object: anObject arguments: aCollectionOfArguments.
 	^ aPhlowView transformIfNeededForLocalRendering
 ]
