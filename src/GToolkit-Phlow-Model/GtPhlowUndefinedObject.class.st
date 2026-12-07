@@ -6,13 +6,38 @@ Users can use {{gtMethod:GtCoderUndefinedObject>>#ifDefined:ifNone:}} to disting
 Class {
 	#name : #GtPhlowUndefinedObject,
 	#superclass : #Object,
-	#traits : 'TGtPhlowObject + TGtUniqueInstance',
-	#classTraits : 'TGtPhlowObject classTrait + TGtUniqueInstance classTrait',
+	#classTraits : 'TGtPhlowObject classTrait',
 	#classInstVars : [
 		'uniqueInstance'
 	],
 	#category : #'GToolkit-Phlow-Model-Object Holder'
 }
+
+{ #category : #cleanup }
+GtPhlowUndefinedObject class >> cleanUniqueInstance [
+	uniqueInstance := nil
+]
+
+{ #category : #cleanup }
+GtPhlowUndefinedObject class >> cleanUp: agresive [
+	agresive ifTrue: [ self cleanUniqueInstance ]
+]
+
+{ #category : #accessing }
+GtPhlowUndefinedObject class >> default [
+	^ self uniqueInstance
+]
+
+{ #category : #testing }
+GtPhlowUndefinedObject class >> hasUniqueInstance [
+
+	^ uniqueInstance isNotNil
+]
+
+{ #category : #accessing }
+GtPhlowUndefinedObject class >> uniqueInstance [
+	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
+]
 
 { #category : #printing }
 GtPhlowUndefinedObject >> gtDisplayOn: aStream [

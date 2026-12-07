@@ -1,3 +1,6 @@
+"
+Basic phlow models
+"
 Class {
 	#name : #PackageManifestGToolkitPhlowModel,
 	#superclass : #PackageManifest,
@@ -9,4 +12,10 @@ PackageManifestGToolkitPhlowModel class >> mustNotDependOn [
 	^ {'GToolkit-Phlow'.
 		'Bloc'.
 		'Brick'}
+]
+
+{ #category : #asserting }
+PackageManifestGToolkitPhlowModel class >> mustOnlyDependOn [
+	^ {'Kernel'.
+		'Kernel-CodeModel'}
 ]
