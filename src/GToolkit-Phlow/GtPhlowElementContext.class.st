@@ -204,7 +204,7 @@ GtPhlowElementContext >> contextMenuUpdateViewContent [
 
 { #category : #actions }
 GtPhlowElementContext >> copyToClipboard: aString [
-	GtClipboard clipboardText: aString
+	Clipboard clipboardText: aString
 ]
 
 { #category : #'api - convenience' }
