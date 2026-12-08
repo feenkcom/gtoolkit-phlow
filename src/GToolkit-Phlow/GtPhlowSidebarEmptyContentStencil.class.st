@@ -18,8 +18,8 @@ Class {
 { #category : #'api - instantiation' }
 GtPhlowSidebarEmptyContentStencil >> create [
 	<return: #Object>
-
-	^ BrFrame new 
-		background: BrGlamorousColors neutralBackgroundColor;
-		matchParent
+	| aFrame |
+	aFrame := BrFrame new matchParent.
+	aFrame background: aFrame theme default navigationBackground.
+	^ aFrame
 ]

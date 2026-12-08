@@ -23,7 +23,7 @@ GtPhlowUpdateLabeledOnClassAndSuperClassChange class >> isDeprecated [
 { #category : #'announcement handling' }
 GtPhlowUpdateLabeledOnClassAndSuperClassChange >> handleAnnouncement: anAnnouncement [
 	self hasContexts ifFalse: [ ^ self ].
-	(GtSystemUtility 
+	(GtPhlowClassResolver 
 		isClass: self observedClass
 		sameOrSubclassOf: anAnnouncement classAffected) ifFalse: [ ^ self ].
 	self updatePhlowViews

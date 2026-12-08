@@ -434,18 +434,15 @@ GtPhlowView >> basicOn: anObject perform: aMessageSymbol withArguments: aCollect
 	<return: #GtPhlowView>
 	<gtCollector>
 	| aPhlowView |
-	
 	aPhlowView := thisContext
-		object: anObject
-		perform: aMessageSymbol
-		withArguments: aCollectionOfArguments
-		inClass: anObject class.
-		
-	aPhlowView = self ifTrue: [
-		GtPhlowViewsCollectorSameViewError 
-			signalForViewSelector: aMessageSymbol
-			fromObject: anObject ].
-			
+			object: anObject
+			perform: aMessageSymbol
+			withArguments: aCollectionOfArguments
+			inClass: anObject class.
+	aPhlowView = self
+		ifTrue: [ GtPhlowSameViewErrorSignaler
+				signalForViewSelector: aMessageSymbol
+				fromObject: anObject ].
 	aPhlowView object: anObject arguments: aCollectionOfArguments.
 	^ aPhlowView transformIfNeededForLocalRendering
 ]
@@ -757,7 +754,7 @@ GtPhlowView >> phlowErrorViewWithException: anException isFrozen: aBoolean [
 	| aTitle aFrozenException |
 	aFrozenException := aBoolean 
 		ifTrue: [ anException ]
-		ifFalse: [ GtSystemUtility freeze: anException ].
+		ifFalse: [ GtPhlowErrorFreezer freeze: anException ].
 	aTitle := self hasExplicitTitle
 		ifTrue: [ self title asString, ' (Error)' ] 
 		ifFalse: [ 'Error' ].
