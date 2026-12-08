@@ -4,13 +4,15 @@ Class {
 	#category : #BaselineOfGToolkitPhlowDiff
 }
 
-{ #category : #accessing }
+{ #category : #baseline }
 BaselineOfGToolkitPhlowDiff >> baseline: spec [
 	<baseline>
-	spec
-		for: #common
-		do: [ spec
-				baseline: 'Brick'
-				with: [ spec repository: 'github://feenkcom/Brick:main/src' ].
-			spec package: 'GToolkit-Phlow-Diff' with: [ spec requires: #('Brick') ] ]
+	spec for: #'common' do: [
+		spec
+			baseline: 'Brick' with: [
+				spec repository: 'github://feenkcom/Brick:v0.9.211/src' ].
+
+		spec package: 'GToolkit-Phlow-Diff' with: [
+			spec requires: #(#Brick) ].
+	]
 ]

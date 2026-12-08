@@ -4,17 +4,18 @@ Class {
 	#category : #BaselineOfGToolkitPhlowExtensions
 }
 
-{ #category : #accessing }
+{ #category : #baseline }
 BaselineOfGToolkitPhlowExtensions >> baseline: spec [
 	<baseline>
-	spec
-		for: #common
-		do: [ spec
-				baseline: 'GToolkitPhlow'
-					with: [ spec repository: 'github://feenkcom/gtoolkit-phlow:main/src' ];
-				baseline: 'GToolkitExamplesEngine'
-					with: [ spec repository: 'github://feenkcom/gtoolkit-examples:main/src' ].
-			spec
-				package: 'GToolkit-Phlow-Extensions'
-				with: [ spec requires: #('GToolkitPhlow' 'GToolkitExamplesEngine') ] ]
+	spec for: #'common' do: [
+		spec
+			baseline: 'GToolkitPhlow' with: [
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.250/src' ].
+		spec
+			baseline: 'GToolkitExamplesEngine' with: [
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.158/src' ].
+
+		spec package: 'GToolkit-Phlow-Extensions' with: [
+			spec requires: #(#GToolkitPhlow #GToolkitExamplesEngine) ].
+	]
 ]

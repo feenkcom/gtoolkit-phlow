@@ -4,13 +4,15 @@ Class {
 	#category : #BaselineOfGToolkitPhlowFilter
 }
 
-{ #category : #accessing }
+{ #category : #baseline }
 BaselineOfGToolkitPhlowFilter >> baseline: spec [
 	<baseline>
-	spec
-		for: #common
-		do: [ spec
-				baseline: 'Brick'
-				with: [ spec repository: 'github://feenkcom/Brick:main/src' ].
-			spec package: 'GToolkit-Phlow-Filters' with: [ spec requires: #('Brick') ] ]
+	spec for: #'common' do: [
+		spec
+			baseline: 'Brick' with: [
+				spec repository: 'github://feenkcom/Brick:v0.9.211/src' ].
+
+		spec package: 'GToolkit-Phlow-Filters' with: [
+			spec requires: #(#Brick) ].
+	]
 ]
