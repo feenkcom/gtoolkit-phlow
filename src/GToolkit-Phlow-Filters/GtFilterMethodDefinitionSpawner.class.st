@@ -41,7 +41,7 @@ GtFilterMethodDefinitionSpawner >> methodDefinition [
 { #category : #'api - spawning' }
 GtFilterMethodDefinitionSpawner >> spawn [
 	filterElement ifNil: [ ^ self ].
-	
-	self methodDefinition ifNotNil: [ :aMethod |
-		filterElement phlow spawnTool: (GtMethodCoderTool compiledMethod: aMethod) ].
+
+	self methodDefinition
+		ifNotNil: [ :aMethod | GtMethodSpawner current spawnMethod: aMethod from: filterElement ]
 ]
