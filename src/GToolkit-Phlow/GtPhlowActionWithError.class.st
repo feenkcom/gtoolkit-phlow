@@ -84,7 +84,7 @@ GtPhlowActionWithError >> exception: anObject [
 { #category : #'api - initialization' }
 GtPhlowActionWithError >> freeze: anException [
 	| aCopy |
-	aCopy := GtPhlowErrorFreezer freeze: anException.
+	aCopy := GtPhlowExceptionFreezer freeze: anException.
 	self exception: aCopy
 ]
 

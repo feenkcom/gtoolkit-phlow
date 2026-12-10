@@ -24,7 +24,7 @@ GtPhlowUtility class >> createElementFor: aPhlowView andDo: aBlock [
 { #category : #'instance creation' }
 GtPhlowUtility class >> createErrorElementFor: aPhlowView withError: anException andDo: aBlock [
 	| aFrozenException anElement |
-	aFrozenException := GtPhlowErrorFreezer freeze: anException.
+	aFrozenException := GtPhlowExceptionFreezer freeze: anException.
 	anElement := aFrozenException asDebuggableElement.
 	anElement phlow 
 		entity: aPhlowView;
@@ -103,7 +103,7 @@ GtPhlowUtility class >> createTabElementFor: aPhlowView stencil: aStencil andDo:
 { #category : #'instance creation' }
 GtPhlowUtility class >> createTabErrorElementFor: aPhlowView withError: anException andDo: aBlock [
 	| aTab aFrozenException |
-	aFrozenException := GtPhlowErrorFreezer freeze: anException.
+	aFrozenException := GtPhlowExceptionFreezer freeze: anException.
 	aFrozenException messageText: 'You likely did not return the proper view (' 
 		, anException messageText , ')'.
 	aTab := BrTab new

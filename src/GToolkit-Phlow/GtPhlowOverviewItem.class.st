@@ -148,7 +148,7 @@ GtPhlowOverviewItem >> secureValue: aValuable [
 	self beComputedValue ]
 		on: Error
 		do: [ :anException | 
-			self value: (GtPhlowErrorFreezer freeze: anException).
+			self value: (GtPhlowExceptionFreezer freeze: anException).
 			self beExceptionValue ]
 ]
 
