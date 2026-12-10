@@ -41,11 +41,6 @@ GtPhlowListingViewSelection >> = anObject [
 	^ self selectionItems = anObject selectionItems
 ]
 
-{ #category : #converting }
-GtPhlowListingViewSelection >> asRemoteSelection [
-	^ self subclassResponsibility
-]
-
 { #category : #printing }
 GtPhlowListingViewSelection >> descriptionOn: aStream [
 	self selectionItems 

@@ -1,8 +1,6 @@
 Class {
 	#name : #GtFilterModel,
 	#superclass : #Object,
-	#traits : 'TGtAnnouncer',
-	#classTraits : 'TGtAnnouncer classTrait',
 	#instVars : [
 		'announcer',
 		'order',
@@ -24,6 +22,11 @@ GtFilterModel >> = anObject [
 	^ self class = anObject class
 		and: [ self name = anObject name 
 		and: [ self order = anObject order ] ]
+]
+
+{ #category : #announcer }
+GtFilterModel >> announce: anAnnouncement [
+	^ self announcer announce: anAnnouncement
 ]
 
 { #category : #announcer }
@@ -128,6 +131,11 @@ GtFilterModel >> gtLiveFor: aView [
 	^ aView explicit
 		title: 'Live';
 		stencil: [ self asFilterLabeledElement margin: (BlInsets all: 10) ]
+]
+
+{ #category : #announcer }
+GtFilterModel >> hasSubscriber: anObject [
+	^ self announcer hasSubscriber: anObject
 ]
 
 { #category : #comparing }
@@ -265,4 +273,38 @@ GtFilterModel >> suffixLabel: aString [
 
 	labelBuilder := aLabel.
 	self notifyLabelChanged
+]
+
+{ #category : #announcer }
+GtFilterModel >> unsubscribe: anObject [
+	^ self announcer unsubscribe: anObject
+]
+
+{ #category : #announcer }
+GtFilterModel >> weak [
+	^ self announcer weak
+]
+
+{ #category : #announcer }
+GtFilterModel >> when: anAnnouncementClass do: aValuable [
+	^ self
+		when: anAnnouncementClass
+		do: aValuable
+		for: self
+]
+
+{ #category : #announcer }
+GtFilterModel >> when: anAnnouncementClass do: aValuable for: aSubscriber [
+	^ self announcer
+		when: anAnnouncementClass
+		do: aValuable
+		for: aSubscriber
+]
+
+{ #category : #announcer }
+GtFilterModel >> when: anAnnouncementClass send: aSelector to: anObject [
+	^ self announcer
+		when: anAnnouncementClass
+		send: aSelector
+		to: anObject
 ]

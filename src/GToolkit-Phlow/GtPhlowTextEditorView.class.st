@@ -134,8 +134,8 @@ GtPhlowTextEditorView >> scrollAndHighlight: aComputation [
 
 { #category : #accessing }
 GtPhlowTextEditorView >> styler: aComputation [
-	stylerSpecification := GtRemoteTextStylerComputableSpecification new 
-		stylerComputation: aComputation
+	stylerSpecification := GtPhlowTextStylerComputableSpecification new
+			stylerComputation: aComputation
 ]
 
 { #category : #accessing }

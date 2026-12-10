@@ -13,7 +13,7 @@ Class {
 
 { #category : #'instance creation' }
 GtFilterModelExceptionItem class >> freeze: anException [
-	^ self new exception: (GtSystemUtility freeze: anException)
+	^ self new exception: (GtFilterExceptionFreezer freeze: anException)
 ]
 
 { #category : #accessing }

@@ -1,8 +1,8 @@
 Class {
 	#name : #GtFiltersViewModel,
 	#superclass : #Object,
-	#traits : 'TGtWithFiltersModel + TGtAnnouncer',
-	#classTraits : 'TGtWithFiltersModel classTrait + TGtAnnouncer classTrait',
+	#traits : 'TGtWithFiltersModel',
+	#classTraits : 'TGtWithFiltersModel classTrait',
 	#instVars : [
 		'announcer',
 		'filterViewModels'
@@ -15,6 +15,11 @@ GtFiltersViewModel >> addFilterModel: aFilterModel [
 	self hasFiltersModel ifFalse: [ ^ self ].
 
 	^ self filtersModel addFilterModel: aFilterModel
+]
+
+{ #category : #announcer }
+GtFiltersViewModel >> announce: anAnnouncement [
+	^ self announcer announce: anAnnouncement
 ]
 
 { #category : #announcer }
@@ -54,6 +59,11 @@ GtFiltersViewModel >> filtersElementClass [
 	^ self subclassResponsibility
 ]
 
+{ #category : #announcer }
+GtFiltersViewModel >> hasSubscriber: anObject [
+	^ self announcer hasSubscriber: anObject
+]
+
 { #category : #initialization }
 GtFiltersViewModel >> initialize [
 	super initialize.
@@ -66,4 +76,38 @@ GtFiltersViewModel >> removeFilterViewModel: aFilterViewModel [
 	
 	self hasFiltersModel ifFalse: [ ^ self ].
 	self filtersModel removeFilterModel: aFilterViewModel filterModel
+]
+
+{ #category : #announcer }
+GtFiltersViewModel >> unsubscribe: anObject [
+	^ self announcer unsubscribe: anObject
+]
+
+{ #category : #announcer }
+GtFiltersViewModel >> weak [
+	^ self announcer weak
+]
+
+{ #category : #announcer }
+GtFiltersViewModel >> when: anAnnouncementClass do: aValuable [
+	^ self
+		when: anAnnouncementClass
+		do: aValuable
+		for: self
+]
+
+{ #category : #announcer }
+GtFiltersViewModel >> when: anAnnouncementClass do: aValuable for: aSubscriber [
+	^ self announcer
+		when: anAnnouncementClass
+		do: aValuable
+		for: aSubscriber
+]
+
+{ #category : #announcer }
+GtFiltersViewModel >> when: anAnnouncementClass send: aSelector to: anObject [
+	^ self announcer
+		when: anAnnouncementClass
+		send: aSelector
+		to: anObject
 ]

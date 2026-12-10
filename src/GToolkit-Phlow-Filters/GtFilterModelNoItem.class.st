@@ -1,10 +1,26 @@
 Class {
 	#name : #GtFilterModelNoItem,
 	#superclass : #GtFilterModelItem,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#classInstVars : [
+		'uniqueInstance'
+	],
 	#category : #'GToolkit-Phlow-Filters-Models'
 }
+
+{ #category : #cleanup }
+GtFilterModelNoItem class >> cleanUp [
+	uniqueInstance := nil
+]
+
+{ #category : #accessing }
+GtFilterModelNoItem class >> default [
+	^ self uniqueInstance
+]
+
+{ #category : #accessing }
+GtFilterModelNoItem class >> uniqueInstance [
+	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
+]
 
 { #category : #accessing }
 GtFilterModelNoItem >> ifSome: aBlock ifNone: aNoneBlock [

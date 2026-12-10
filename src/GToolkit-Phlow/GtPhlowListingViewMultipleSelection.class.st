@@ -7,12 +7,6 @@ Class {
 	#category : #'GToolkit-Phlow-Support - Selection'
 }
 
-{ #category : #converting }
-GtPhlowListingViewMultipleSelection >> asRemoteSelection [
-	^ GtRemotePhlowListingViewMultipleSelection new
-		selectionItems: (self selectionItems collect: [ :each | each asRemoteSelectionItem ])
-]
-
 { #category : #testing }
 GtPhlowListingViewMultipleSelection >> isMultipleSelection [
 	^ true

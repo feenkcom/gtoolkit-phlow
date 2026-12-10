@@ -14,17 +14,6 @@ GtPhlowContextMenuItemBoundAction >> actionComputation [
 	^ targetAction actionComputation
 ]
 
-{ #category : #converting }
-GtPhlowContextMenuItemBoundAction >> asGtDeclarativeAction [
-	^ GtRemotePhlowContextMenuItemBoundActionSpecification new
-		id: self targetAction id;
-		label: self targetAction label;
-		tooltipText: self targetAction tooltipText;
-		iconStencil: self targetAction iconStencil;
-		phlowDataSource: (GtRemotePhlowContextMenuItemBoundActionDataSource new
-			phlowAction: self)
-]
-
 { #category : #actions }
 GtPhlowContextMenuItemBoundAction >> executeActionFrom: anElement [
 	^ self actionComputation
