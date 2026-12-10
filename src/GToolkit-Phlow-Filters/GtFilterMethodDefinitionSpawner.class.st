@@ -23,25 +23,19 @@ GtFilterMethodDefinitionSpawner >> filterElement: anElement [
 { #category : #'api - spawning' }
 GtFilterMethodDefinitionSpawner >> methodDefinition [
 	<return: #CompiledMethod>
-	| aSearchFilter aMethod aClass |
+	| aSearchFilter |
 	filterElement hasFilterViewModel ifFalse: [ ^ nil ].
 
 	aSearchFilter := filterElement filterViewModel filterModel asSearchFilter.
 	aSearchFilter ifNil: [ ^ nil ].
 
-	aClass := aSearchFilter class classSide.
-	aMethod := aClass lookupSelector: #filterDescriptor2For:.
-	(aMethod isNil
-		or: [ aMethod = (GtSearchFilter class >> #filterDescriptor2For:) ])
-			ifTrue: [ aMethod := aClass lookupSelector: #globalFilterDescriptor2 ].
-
-	^ aMethod
+	^ aSearchFilter class filterDescriptorMethod
 ]
 
 { #category : #'api - spawning' }
 GtFilterMethodDefinitionSpawner >> spawn [
 	filterElement ifNil: [ ^ self ].
-	
-	self methodDefinition ifNotNil: [ :aMethod |
-		filterElement phlow spawnTool: (GtMethodCoderTool compiledMethod: aMethod) ].
+
+	self methodDefinition
+		ifNotNil: [ :aMethod | GtMethodSpawner current spawnMethod: aMethod from: filterElement ]
 ]

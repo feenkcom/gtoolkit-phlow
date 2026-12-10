@@ -279,7 +279,7 @@ GtFilterItemsElement >> newRemoveButton [
 		beMiniSize;
 		icon: BrGlamorousVectorIcons close asElement;
 		zIndex: 10;
-		id: GtPagerClosePageButtonElementId;
+		id: GtFilterRemoveItemElementId;
 		constraintsDo: [ :c | 
 			c ignoreByLayout.
 			c ignored horizontal alignCenterAt: 1.0.
