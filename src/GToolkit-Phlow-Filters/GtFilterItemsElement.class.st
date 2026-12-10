@@ -238,16 +238,10 @@ GtFilterItemsElement >> newAddFilterButton [
 	^ self newAddFilterHandleElement
 		id: GtFiltersAddButtonId;
 		addAptitude: BrGlamorousButtonWithLabelTooltipAptitude2 new;
-		addAptitude: (BrLazyStyleCommonAptitude new
-				default: [ :aStyle :aTheme | 
-					aStyle
-						border: BlBorder empty;
-						background: aTheme status neutralBackgroundColor ];
-				hovered: [ :aStyle :aTheme | aStyle background: aTheme status neutralBackgroundColor darker ];
-				pressed: [ :aStyle :aTheme | aStyle background: aTheme status neutralBackgroundColor darker darker ];
-				focused: [ :aStyle :aTheme | aStyle border: (BlBorder paint: aTheme editor focusedBorderColor width: 1) ]);
 		addAptitude: (BrGlamorousWithExplicitDropdownAptitude
-				handle: [ self newAddFilterHandleElement ]
+				handle: [ self newAddFilterHandleElement
+						aptitude: BrGlamorousButtonWithIconAptitude - BrGlamorousButtonWithLabelTooltipAptitude2
+								- BrGlamorousButtonExteriorAptitude ]
 				content: [ self createDropdownContent ]);
 		margin: (BlInsets left: 2);
 		constraintsDo: [ :c | c flow vertical alignCenter ];
@@ -265,8 +259,7 @@ GtFilterItemsElement >> newAddFilterButton [
 { #category : #'private - updating' }
 GtFilterItemsElement >> newAddFilterHandleElement [
 	^ BrButton new
-		aptitude: BrGlamorousButtonRectangularAptitude new;
-		addAptitude: BrGlamorousButtonIconAptitude new;
+		addAptitude: BrGlamorousButtonWithIconAptitude new;
 		icon: BrGlamorousVectorIcons add;
 		label: 'Add Filter';
 		beSmallSize;
