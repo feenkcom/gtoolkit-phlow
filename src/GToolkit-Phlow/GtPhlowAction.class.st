@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowAction,
 	#superclass : #Object,
-	#traits : 'TBlDebug + TGtPhlowActionTooltipBuilder + TGtOptions',
-	#classTraits : 'TBlDebug classTrait + TGtPhlowActionTooltipBuilder classTrait + TGtOptions classTrait',
+	#traits : 'TBlDebug + TGtPhlowActionTooltipBuilder + TGtPhlowOptions',
+	#classTraits : 'TBlDebug classTrait + TGtPhlowActionTooltipBuilder classTrait + TGtPhlowOptions classTrait',
 	#instVars : [
 		'definingMethod',
 		'priority',
