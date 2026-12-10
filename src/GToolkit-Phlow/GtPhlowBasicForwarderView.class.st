@@ -61,8 +61,7 @@ GtPhlowBasicForwarderView >> asElementDo: aBlock [
 						asElementDo: [ :anErrorElement | aContainer addChild: anErrorElement as: self class contentId ] ]
 				ifPending: [ | aPendingLabel |
 					aPendingLabel := BrLabel new
-							aptitude: (BrGlamorousLabelAptitude new italic
-									foreground: BrGlamorousColors disabledHeaderTextColor);
+							aptitude: BrGlamorousMetadataLabelAptitude new;
 							constraintsDo: [ :c | 
 								c ignoreByLayout.
 								c ignored horizontal alignCenter.
