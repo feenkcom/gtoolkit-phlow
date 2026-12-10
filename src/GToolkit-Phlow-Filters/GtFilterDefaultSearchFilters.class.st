@@ -1,8 +1,6 @@
 Class {
 	#name : #GtFilterDefaultSearchFilters,
 	#superclass : #Object,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
 	#instVars : [
 		'coderSearchFilters',
 		'filterSearchFilters'
@@ -33,6 +31,11 @@ GtFilterDefaultSearchFilters class >> addFilterSearchFilters: aCollectionOfSearc
 	self default addFilterSearchFilters: aCollectionOfSearchFilters
 ]
 
+{ #category : #cleanup }
+GtFilterDefaultSearchFilters class >> cleanUp [
+	uniqueInstance := nil
+]
+
 { #category : #accessing }
 GtFilterDefaultSearchFilters class >> coderSearchFilters [
 	^ self default coderSearchFilters
@@ -44,6 +47,11 @@ GtFilterDefaultSearchFilters class >> coderSearchFilters: aCollectionOfSearchFil
 ]
 
 { #category : #accessing }
+GtFilterDefaultSearchFilters class >> default [
+	^ self uniqueInstance
+]
+
+{ #category : #accessing }
 GtFilterDefaultSearchFilters class >> filterSearchFilters [
 	^ self default filterSearchFilters
 ]
@@ -51,6 +59,11 @@ GtFilterDefaultSearchFilters class >> filterSearchFilters [
 { #category : #accessing }
 GtFilterDefaultSearchFilters class >> filterSearchFilters: aCollectionOfSearchFilters [
 	self default filterSearchFilters: aCollectionOfSearchFilters
+]
+
+{ #category : #accessing }
+GtFilterDefaultSearchFilters class >> uniqueInstance [
+	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
 ]
 
 { #category : #'add / remove' }

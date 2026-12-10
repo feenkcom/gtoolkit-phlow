@@ -15,7 +15,7 @@ GtFilterVirtualExceptionModel >> exception [
 { #category : #accessing }
 GtFilterVirtualExceptionModel >> exception: anException [
 	| anExceptionCopy |
-	anExceptionCopy := GtSystemUtility freeze: anException.
+	anExceptionCopy := GtFilterExceptionFreezer freeze: anException.
 
 	exception := anExceptionCopy
 ]

@@ -1,14 +1,17 @@
 Class {
 	#name : #GtFilterModelParameter,
 	#superclass : #Object,
-	#traits : 'TGtAnnouncer',
-	#classTraits : 'TGtAnnouncer classTrait',
 	#instVars : [
 		'updater',
 		'announcer'
 	],
 	#category : #'GToolkit-Phlow-Filters-Models'
 }
+
+{ #category : #announcer }
+GtFilterModelParameter >> announce: anAnnouncement [
+	^ self announcer announce: anAnnouncement
+]
 
 { #category : #announcer }
 GtFilterModelParameter >> announcer [
@@ -49,6 +52,11 @@ GtFilterModelParameter >> gtLiveFor: aView [
 		stencil: [ self asUserParametersElement margin: (BlInsets all: 10) ]
 ]
 
+{ #category : #announcer }
+GtFilterModelParameter >> hasSubscriber: anObject [
+	^ self announcer hasSubscriber: anObject
+]
+
 { #category : #converting }
 GtFilterModelParameter >> onCreateFilter: aFilter [
 	updater ifNil: [ ^ self ].
@@ -68,6 +76,11 @@ GtFilterModelParameter >> selectedValue [
 	^ nil
 ]
 
+{ #category : #announcer }
+GtFilterModelParameter >> unsubscribe: anObject [
+	^ self announcer unsubscribe: anObject
+]
+
 { #category : #accessing }
 GtFilterModelParameter >> updater [
 	^ updater
@@ -77,4 +90,33 @@ GtFilterModelParameter >> updater [
 GtFilterModelParameter >> updater: aBlock [
 	
 	updater := aBlock
+]
+
+{ #category : #announcer }
+GtFilterModelParameter >> weak [
+	^ self announcer weak
+]
+
+{ #category : #announcer }
+GtFilterModelParameter >> when: anAnnouncementClass do: aValuable [
+	^ self
+		when: anAnnouncementClass
+		do: aValuable
+		for: self
+]
+
+{ #category : #announcer }
+GtFilterModelParameter >> when: anAnnouncementClass do: aValuable for: aSubscriber [
+	^ self announcer
+		when: anAnnouncementClass
+		do: aValuable
+		for: aSubscriber
+]
+
+{ #category : #announcer }
+GtFilterModelParameter >> when: anAnnouncementClass send: aSelector to: anObject [
+	^ self announcer
+		when: anAnnouncementClass
+		send: aSelector
+		to: anObject
 ]

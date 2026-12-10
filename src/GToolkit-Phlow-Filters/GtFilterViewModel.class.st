@@ -1,13 +1,18 @@
 Class {
 	#name : #GtFilterViewModel,
 	#superclass : #Object,
-	#traits : 'TGtWithFilterModel + TGtAnnouncer',
-	#classTraits : 'TGtWithFilterModel classTrait + TGtAnnouncer classTrait',
+	#traits : 'TGtWithFilterModel',
+	#classTraits : 'TGtWithFilterModel classTrait',
 	#instVars : [
 		'announcer'
 	],
 	#category : #'GToolkit-Phlow-Filters-View Models'
 }
+
+{ #category : #announcer }
+GtFilterViewModel >> announce: anAnnouncement [
+	^ self announcer announce: anAnnouncement
+]
 
 { #category : #announcer }
 GtFilterViewModel >> announcer [
@@ -45,6 +50,11 @@ GtFilterViewModel >> filterLabelElementClass [
 	^ self hasFilterModel
 		ifTrue: [ self filterModel filterLabelElementClass ]
 		ifFalse: [ GtFilterPrefixLabelElement ]
+]
+
+{ #category : #announcer }
+GtFilterViewModel >> hasSubscriber: anObject [
+	^ self announcer hasSubscriber: anObject
 ]
 
 { #category : #accessing }
@@ -90,7 +100,41 @@ GtFilterViewModel >> subscribeToFilterModel [
 		to: self
 ]
 
+{ #category : #announcer }
+GtFilterViewModel >> unsubscribe: anObject [
+	^ self announcer unsubscribe: anObject
+]
+
 { #category : #'api - filter model' }
 GtFilterViewModel >> unsubscribeFromFilterModel [
 	self filterModel unsubscribe: self
+]
+
+{ #category : #announcer }
+GtFilterViewModel >> weak [
+	^ self announcer weak
+]
+
+{ #category : #announcer }
+GtFilterViewModel >> when: anAnnouncementClass do: aValuable [
+	^ self
+		when: anAnnouncementClass
+		do: aValuable
+		for: self
+]
+
+{ #category : #announcer }
+GtFilterViewModel >> when: anAnnouncementClass do: aValuable for: aSubscriber [
+	^ self announcer
+		when: anAnnouncementClass
+		do: aValuable
+		for: aSubscriber
+]
+
+{ #category : #announcer }
+GtFilterViewModel >> when: anAnnouncementClass send: aSelector to: anObject [
+	^ self announcer
+		when: anAnnouncementClass
+		send: aSelector
+		to: anObject
 ]
