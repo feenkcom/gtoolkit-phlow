@@ -78,6 +78,21 @@ GtPhlowTextEditorViewExamples >> setFontSizeSecondAsElementDoCall [
 ]
 
 { #category : #examples }
+GtPhlowTextEditorViewExamples >> stylerUsesLocalComputableSpecification [
+	<gtExample>
+	<return: #GtPhlowTextEditorView>
+	| aView aStyler |
+	aStyler := Object new.
+	aView := GtPhlowTextEditorView new.
+	aView styler: [ aStyler ].
+	self
+		assert: aView stylerSpecification class
+		equals: GtPhlowTextStylerComputableSpecification.
+	self assert: aView stylerSpecification createBlStyler == aStyler.
+	^ aView
+]
+
+{ #category : #examples }
 GtPhlowTextEditorViewExamples >> textView [
 	<gtExample>
 	| view element |

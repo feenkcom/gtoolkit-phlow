@@ -346,8 +346,7 @@ GtPhlowAction >> menuDisableIfPresent: aPresentBlock ifAbsent: anAbsentBlock [
 
 { #category : #'api - options' }
 GtPhlowAction >> menuItemGroup: aGroup [
-	self assert: [ (aGroup isKindOf: BrMenuItemGroupConfiguration) or: [
-		aGroup isKindOf: GtRemotePhlowMenuItemGroupConfiguration] ].
+	self assert: [ aGroup isPhlowMenuItemGroupConfiguration ].
 
 	self optionAt: #menuItemGroup put: aGroup
 ]

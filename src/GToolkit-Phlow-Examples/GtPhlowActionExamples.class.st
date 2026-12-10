@@ -365,6 +365,34 @@ GtPhlowActionExamples >> levelTwoActionFor: anAction [
 		label: 'Level Two'
 ]
 
+{ #category : #examples }
+GtPhlowActionExamples >> menuItemGroupAcceptsLocalConfiguration [
+	<gtExample>
+	<return: #GtPhlowButtonAction>
+	| anAction aGroup |
+	aGroup := BrMenuItemGroupConfiguration new.
+	anAction := GtPhlowButtonAction new.
+	anAction menuItemGroup: aGroup.
+	self assert: aGroup isPhlowMenuItemGroupConfiguration.
+	self assert: (anAction optionAt: #menuItemGroup) equals: aGroup.
+	^ anAction
+]
+
+{ #category : #examples }
+GtPhlowActionExamples >> menuItemGroupRejectsOtherObjects [
+	<gtExample>
+	<return: #GtPhlowButtonAction>
+	| anAction aDidFail |
+	anAction := GtPhlowButtonAction new.
+	self assert: Object new isPhlowMenuItemGroupConfiguration not.
+	aDidFail := false.
+	[ anAction menuItemGroup: Object new ]
+		on: AssertionFailure
+		do: [ :anException | aDidFail := true ].
+	self assert: aDidFail.
+	^ anAction
+]
+
 { #category : #'reused actions' }
 GtPhlowActionExamples >> myself [
 	<gtExample>

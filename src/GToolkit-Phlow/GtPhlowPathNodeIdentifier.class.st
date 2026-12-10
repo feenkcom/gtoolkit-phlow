@@ -14,11 +14,6 @@ GtPhlowPathNodeIdentifier >> = anObject [
 	^ self nodeIndexPath = anObject nodeIndexPath
 ]
 
-{ #category : #converting }
-GtPhlowPathNodeIdentifier >> asRemoteNodeIdentifier [
-	^ GtRemotePhlowNodeIdentifier forTreePath: self nodeIndexPath
-]
-
 { #category : #printing }
 GtPhlowPathNodeIdentifier >> descriptionOn: aStream [
 	aStream print: self nodeIndexPath
