@@ -1,10 +1,26 @@
 Class {
 	#name : #GtFilterModelEmptyItemsBuilder,
 	#superclass : #GtFilterModelItemsBuilder,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#classInstVars : [
+		'uniqueInstance'
+	],
 	#category : #'GToolkit-Phlow-Filters-Models'
 }
+
+{ #category : #cleanup }
+GtFilterModelEmptyItemsBuilder class >> cleanUp [
+	uniqueInstance := nil
+]
+
+{ #category : #accessing }
+GtFilterModelEmptyItemsBuilder class >> default [
+	^ self uniqueInstance
+]
+
+{ #category : #accessing }
+GtFilterModelEmptyItemsBuilder class >> uniqueInstance [
+	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
+]
 
 { #category : #'api - instantiation' }
 GtFilterModelEmptyItemsBuilder >> create [

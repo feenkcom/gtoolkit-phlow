@@ -21,11 +21,6 @@ GtPhlowListingViewSelectionItem >> = anObject [
 		and: [ self selectionIndex = anObject selectionIndex ]
 ]
 
-{ #category : #converting }
-GtPhlowListingViewSelectionItem >> asRemoteSelectionItem [
-	^ self subclassResponsibility
-]
-
 { #category : #printing }
 GtPhlowListingViewSelectionItem >> description [
 	^ String streamContents: [ :aStream |
