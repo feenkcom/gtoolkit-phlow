@@ -1,16 +1,16 @@
 Class {
-	#name : #GtPhlowErrorFreezer,
+	#name : #GtPhlowExceptionFreezer,
 	#superclass : #Object,
 	#category : #'GToolkit-Phlow-Convenience and Utilities'
 }
 
 { #category : #exceptions }
-GtPhlowErrorFreezer class >> freeze: anException [
+GtPhlowExceptionFreezer class >> freeze: anException [
 	^ self new freeze: anException
 ]
 
 { #category : #exceptions }
-GtPhlowErrorFreezer >> freeze: anException [
+GtPhlowExceptionFreezer >> freeze: anException [
 	| anExceptionCopy |
 	anExceptionCopy := anException copy.
 

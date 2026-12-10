@@ -90,7 +90,7 @@ GtPhlowTextFutureColumn >> bindToCellElement: aCellElement setUserDataContext: t
 GtPhlowTextFutureColumn >> computeErrorLabelTextFor: aLabel exception: anError [
 	| aContext aText aCacheKey aCacheValue |
 	aContext := self retrieveContextFromLabelElement: aLabel.
-	aContext futureException: (GtPhlowErrorFreezer freeze: anError).
+	aContext futureException: (GtPhlowExceptionFreezer freeze: anError).
 
 	aCacheKey := self
 			createCacheKeyRowItem: aContext rowItem
@@ -160,7 +160,7 @@ GtPhlowTextFutureColumn >> computePendingLabelTextFor: aLabel [
 								ifPresent: [ :theCacheValue | theCacheValue ]
 								ifAbsentPut: [ GtPhlowColumnCacheValue new ].
 
-						aContext pendingException: (GtPhlowErrorFreezer freeze: anException).
+						aContext pendingException: (GtPhlowExceptionFreezer freeze: anException).
 						aCacheValue exceptionResult: aContext.
 						self
 							addException: anException
@@ -195,7 +195,7 @@ GtPhlowTextFutureColumn >> computeSuccessLabelTextFor: aLabel value: aTextFuture
 					phlowValue: aTextFutureContext result
 					withEnoughArguments: {aTextFutureContext}) gtDisplayText ]
 					onErrorDo: [ :anException | 
-						aTextFutureContext successException: (GtPhlowErrorFreezer freeze: anException).
+						aTextFutureContext successException: (GtPhlowExceptionFreezer freeze: anException).
 						self
 							addException: anException
 							inLabel: aLabel

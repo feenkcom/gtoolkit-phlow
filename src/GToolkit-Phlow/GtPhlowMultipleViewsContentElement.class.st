@@ -27,10 +27,7 @@ GtPhlowMultipleViewsContentElement >> buildHeaderElement [
 
 { #category : #building }
 GtPhlowMultipleViewsContentElement >> buildPlaygroundPageElement [
-	| aPlaygroundElement |
-	aPlaygroundElement := (GtInspector environment at: GtInspector embeddedPlaygroundName) new.
-	aPlaygroundElement collapse.
-	^ aPlaygroundElement
+	^ GtPhlowEmbeddedPlayground current createElement
 ]
 
 { #category : #building }
@@ -270,8 +267,9 @@ GtPhlowMultipleViewsContentElement >> updateHeaderTitle [
 
 { #category : #updating }
 GtPhlowMultipleViewsContentElement >> updatePlayground [
-	self playgroundElement
-		objectHolder: (GtInspectorObject new object: self toolContentModel targetObject)
+	GtPhlowEmbeddedPlayground current
+		updateElement: self playgroundElement
+		forObject: self toolContentModel targetObject
 ]
 
 { #category : #updating }

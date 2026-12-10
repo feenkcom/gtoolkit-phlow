@@ -754,7 +754,7 @@ GtPhlowView >> phlowErrorViewWithException: anException isFrozen: aBoolean [
 	| aTitle aFrozenException |
 	aFrozenException := aBoolean 
 		ifTrue: [ anException ]
-		ifFalse: [ GtPhlowErrorFreezer freeze: anException ].
+		ifFalse: [ GtPhlowExceptionFreezer freeze: anException ].
 	aTitle := self hasExplicitTitle
 		ifTrue: [ self title asString, ' (Error)' ] 
 		ifFalse: [ 'Error' ].

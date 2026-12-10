@@ -21,5 +21,5 @@ GtPhlowForwardedException >> exception: anObject [
 
 { #category : #accessing }
 GtPhlowForwardedException >> freeze: anException [
-	self exception: (GtPhlowErrorFreezer freeze: anException)
+	self exception: (GtPhlowExceptionFreezer freeze: anException)
 ]
