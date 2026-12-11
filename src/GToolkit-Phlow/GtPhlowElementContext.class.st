@@ -202,11 +202,6 @@ GtPhlowElementContext >> contextMenuUpdateViewContent [
 		ifNotNil: [ :anElement | anElement phlow update ]
 ]
 
-{ #category : #actions }
-GtPhlowElementContext >> copyToClipboard: aString [
-	Clipboard clipboardText: aString
-]
-
 { #category : #'api - convenience' }
 GtPhlowElementContext >> definingMethod [
 	<return: #RGMethodDefinition>
