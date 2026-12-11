@@ -6,8 +6,8 @@ I do not attach any tooltip.
 Class {
 	#name : #GtPhlowTooltipNullBuilder,
 	#superclass : #GtPhlowTooltipBuilder,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Support - Tooltip'
 }
 

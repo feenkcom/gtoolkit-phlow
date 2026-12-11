@@ -97,6 +97,33 @@ GtPhlowViewMixedExamples >> definingMethods [
 ]
 
 { #category : #examples }
+GtPhlowViewMixedExamples >> definingMethodsAnnouncerApi [
+	<gtExample>
+	<return: #GtPhlowAnnouncingDefiningMethods>
+	| aMethods anAnnouncements aSubscriber |
+	aMethods := GtPhlowAnnouncingDefiningMethods new.
+	anAnnouncements := OrderedCollection new.
+	aSubscriber := Object new.
+	aMethods
+		when: GtPhlowDefinitionUpdated
+		do: [ :anAnnouncement | anAnnouncements add: anAnnouncement ]
+		for: aSubscriber.
+	self assert: (aMethods hasSubscriber: aSubscriber).
+	aMethods announce: GtPhlowDefinitionUpdated.
+	self assert: anAnnouncements size equals: 1.
+	aMethods unsubscribe: aSubscriber.
+	self assert: (aMethods hasSubscriber: aSubscriber) not.
+	aMethods announce: GtPhlowDefinitionUpdated.
+	self assert: anAnnouncements size equals: 1.
+	aMethods
+		when: GtPhlowDefinitionUpdated
+		do: [ :anAnnouncement | anAnnouncements add: anAnnouncement ].
+	aMethods announce: GtPhlowDefinitionUpdated.
+	self assert: anAnnouncements size equals: 2.
+	^ aMethods
+]
+
+{ #category : #examples }
 GtPhlowViewMixedExamples >> emptyExplicitView [
 	<gtExample>
 	| view element |

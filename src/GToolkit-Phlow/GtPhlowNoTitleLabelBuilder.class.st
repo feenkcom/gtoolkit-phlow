@@ -13,8 +13,8 @@ I am used as an [null object pattern](https://en.wikipedia.org/wiki/Null_object_
 Class {
 	#name : #GtPhlowNoTitleLabelBuilder,
 	#superclass : #GtPhlowTitleLabelBuilder,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Tool - Title'
 }
 

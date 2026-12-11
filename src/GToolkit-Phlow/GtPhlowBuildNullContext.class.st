@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowBuildNullContext,
 	#superclass : #GtPhlowAbstractBuildContext,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Context'
 }
 

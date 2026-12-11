@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowActionUniqueTarget,
 	#superclass : #GtPhlowActionTarget,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Action Targets'
 }
 

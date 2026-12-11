@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowToolSelectionStateNotAppliedResponse,
 	#superclass : #GtPhlowToolSelectionStateResponse,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Tool - Selection'
 }
 

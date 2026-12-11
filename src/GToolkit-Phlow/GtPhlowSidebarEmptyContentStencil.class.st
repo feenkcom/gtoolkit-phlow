@@ -10,8 +10,8 @@ The following example shows a sidebar with a default empty content (that I gener
 Class {
 	#name : #GtPhlowSidebarEmptyContentStencil,
 	#superclass : #BrStencil,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Tool - UI Sidebar'
 }
 

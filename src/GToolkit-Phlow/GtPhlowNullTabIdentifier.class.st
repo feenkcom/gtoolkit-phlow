@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowNullTabIdentifier,
 	#superclass : #GtPhlowTabIdentifier,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#classInstVars : [
 		'uniqueInstance'
 	],

@@ -20,6 +20,41 @@ ManifestGToolkitPhlow class >> mustNotDependOn [
 	}
 ]
 
+{ #category : #dependencies }
+ManifestGToolkitPhlow class >> mustOnlyDependOn [
+	^ {
+		'Announcements-Core'.
+		'Beacon-Signals'.
+		'Bloc'.
+		'Bloc-Layout'.
+		'Bloc-Scripter'.
+		'Bloc-Sparta'.
+		'Bloc-Text'.
+		'BlocPac-Infinite'.
+		'BlocPac-Resizable'.
+		'Brick'.
+		'Brick-Core'.
+		'Brick-Editor'.
+		'Collections-Sequenceable'.
+		'Collections-Strings'.
+		'Collections-Support'.
+		'Collections-Unordered'.
+		'Collections-Weak'.
+		'Colors'.
+		'Debugging-Utils'.
+		'Futures'.
+		'GToolkit-Phlow-Diff'.
+		'GToolkit-Phlow-Filters'.
+		'GToolkit-Phlow-Model'.
+		'GToolkit-Utility-StackOverflow'.
+		'Kernel'.
+		'Kernel-CodeModel'.
+		'Ring-Definitions-Core'.
+		'System-Announcements'.
+		'Transcript-NonInteractive'.
+	}
+]
+
 { #category : #'code-critics' }
 ManifestGToolkitPhlow class >> ruleRBBadMessageRuleV1FalsePositive [
 	^ #(#(#(#RGMethodDefinition #(#GtPhlowView #performSecurely:on: #false)) #'2018-08-10T16:44:21.086354-04:00') #(#(#RGClassDefinition #(#GtPhlowViewMixedExamples)) #'2018-08-10T17:05:22.387313-04:00') )
