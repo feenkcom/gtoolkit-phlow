@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowChangeLackOfInterestCondition,
 	#superclass : #GtPhlowChangeInterestCondition,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Updating New'
 }
 

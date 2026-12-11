@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowToolNullTabIdentifier,
 	#superclass : #Object,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#instVars : [
 		'toolName',
 		'toolClassName'

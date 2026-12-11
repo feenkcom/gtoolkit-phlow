@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowNullTool,
 	#superclass : #GtPhlowAbstractTool,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Tool - Core'
 }
 

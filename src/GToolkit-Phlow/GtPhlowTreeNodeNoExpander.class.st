@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowTreeNodeNoExpander,
 	#superclass : #GtPhlowTreeNodeExpander,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#category : #'GToolkit-Phlow-Support - Tree Expansion'
 }
 

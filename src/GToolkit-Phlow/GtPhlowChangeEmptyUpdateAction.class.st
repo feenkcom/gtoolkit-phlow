@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowChangeEmptyUpdateAction,
 	#superclass : #Object,
-	#traits : 'TGtUniqueInstance + TGtPhlowChangeUpdateAction',
-	#classTraits : 'TGtUniqueInstance classTrait + TGtPhlowChangeUpdateAction classTrait',
+	#traits : 'TGtPhlowUniqueInstance + TGtPhlowChangeUpdateAction',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait + TGtPhlowChangeUpdateAction classTrait',
 	#category : #'GToolkit-Phlow-Updating New'
 }
 

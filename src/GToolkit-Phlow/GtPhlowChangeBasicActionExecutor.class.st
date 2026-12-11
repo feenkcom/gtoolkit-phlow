@@ -1,8 +1,8 @@
 Class {
 	#name : #GtPhlowChangeBasicActionExecutor,
 	#superclass : #GtPhlowChangeActionExecutor,
-	#traits : 'TGtUniqueInstance',
-	#classTraits : 'TGtUniqueInstance classTrait',
+	#traits : 'TGtPhlowUniqueInstance',
+	#classTraits : 'TGtPhlowUniqueInstance classTrait',
 	#classInstVars : [
 		'uniqueInstance'
 	],
