@@ -6,7 +6,7 @@ Trait {
 	#instVars : [
 		'options'
 	],
-	#category : #'GToolkit-Phlow-Model-Traits'
+	#category : #'GToolkit-Phlow-Traits'
 }
 
 { #category : #options }
