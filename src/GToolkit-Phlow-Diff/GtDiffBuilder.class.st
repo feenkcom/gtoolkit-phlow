@@ -16,6 +16,37 @@ Class {
 	#category : #'GToolkit-Phlow-Diff-Algorithm'
 }
 
+{ #category : #'instance creation' }
+GtDiffBuilder class >> computeDifferencesFrom: before to: after aligningLinesUsing: aSplitter [
+	| lineChange beforeSplits afterSplits changes |
+	aSplitter isLineBased
+		ifTrue: [ ^ self
+				computeDifferencesFrom: before
+				to: after
+				using: aSplitter ].
+	lineChange := self
+			computeDifferencesFrom: before
+			to: after
+			using: GtLineDiffSplitter ignoringEOLChars.
+	lineChange changes isEmpty ifTrue: [ ^ lineChange ].
+	beforeSplits := aSplitter split: before.
+	afterSplits := aSplitter split: after.
+	changes := lineChange changes
+			flatCollect: [ :each | 
+				each isReplacement
+					ifTrue: [ self
+							refineLineReplacement: each
+							using: aSplitter
+							beforeSplits: beforeSplits
+							afterSplits: afterSplits ]
+					ifFalse: [ each
+							changesWithinSplits: (each isInsertion ifTrue: [ afterSplits ] ifFalse: [ beforeSplits ]) ] ].
+	^ GtCompositeDiffChange
+		from: before
+		to: after
+		changes: changes
+]
+
 { #category : #computing }
 GtDiffBuilder class >> computeDifferencesFrom: fromCollection to: toCollection using: aGtDiffSplitter [
 	| builder |
@@ -24,6 +55,39 @@ GtDiffBuilder class >> computeDifferencesFrom: fromCollection to: toCollection u
 	builder to: toCollection.
 	builder splitter: aGtDiffSplitter.
 	^ builder computeDifferences
+]
+
+{ #category : #private }
+GtDiffBuilder class >> refineLineReplacement: aReplacement using: aSplitter beforeSplits: beforeSplits afterSplits: afterSplits [
+	| deletion insertion before after fineChange beforeOffset afterOffset |
+	deletion := aReplacement deletionChange.
+	insertion := aReplacement insertionChange.
+	before := deletion objects.
+	after := insertion objects.
+	beforeOffset := deletion startIndex - 1.
+	afterOffset := insertion startIndex - 1.
+	fineChange := (self new
+			from: before;
+			to: after;
+			splitter: aSplitter;
+			yourself)
+			computeDifferencesFromSplits: (beforeSplits projectOnto: before startingAt: deletion startIndex)
+			toSplits: (afterSplits projectOnto: after startingAt: insertion startIndex).
+	fineChange
+		deletionChangesDo: [ :each | 
+			each
+				source: deletion source;
+				startIndex: each startIndex + beforeOffset;
+				stopIndex: each stopIndex + beforeOffset;
+				newIndex: each newIndex + afterOffset ].
+	fineChange
+		insertionChangesDo: [ :each | 
+			each
+				source: insertion source;
+				startIndex: each startIndex + afterOffset;
+				stopIndex: each stopIndex + afterOffset;
+				originalIndex: each originalIndex + beforeOffset ].
+	^ fineChange changes
 ]
 
 { #category : #private }
@@ -122,8 +186,16 @@ GtDiffBuilder >> buildDifferencesList [
 
 { #category : #computing }
 GtDiffBuilder >> computeDifferences [
+	^ self
+		computeDifferencesFromSplits: (splitter split: from)
+		toSplits: (splitter split: to)
+]
+
+{ #category : #private }
+GtDiffBuilder >> computeDifferencesFromSplits: beforeSplits toSplits: afterSplits [
 	| change |
-	self initializeSplits.
+	fromSplits := beforeSplits.
+	toSplits := afterSplits.
 	self skipEqualElementsAtStart.
 	self skipEqualElementsAtEnd.
 	self buildDifferencesList.
@@ -184,12 +256,6 @@ GtDiffBuilder >> from [
 { #category : #accessing }
 GtDiffBuilder >> from: aCollection [
 	from := aCollection
-]
-
-{ #category : #private }
-GtDiffBuilder >> initializeSplits [
-	fromSplits := splitter split: from.
-	toSplits := splitter split: to
 ]
 
 { #category : #private }

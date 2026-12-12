@@ -29,6 +29,17 @@ GtSourceDiffChange >> asJsonData [
 ]
 
 { #category : #accessing }
+GtSourceDiffChange >> changesWithinSplits: aSplitCollection [
+	^ aSplitCollection splits
+		select: [ :each | each startIndex <= self stopIndex and: [ self startIndex <= each stopIndex ] ]
+		thenCollect: [ :each | 
+			self copy
+				startIndex: (self startIndex max: each startIndex);
+				stopIndex: (self stopIndex min: each stopIndex);
+				yourself ]
+]
+
+{ #category : #accessing }
 GtSourceDiffChange >> gtLiveFor: aView [
 	<gtView>
 	^ aView textEditor
