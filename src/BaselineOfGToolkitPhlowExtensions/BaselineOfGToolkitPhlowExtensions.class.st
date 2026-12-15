@@ -10,10 +10,10 @@ BaselineOfGToolkitPhlowExtensions >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitPhlow' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.268/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.269/src' ].
 		spec
 			baseline: 'GToolkitExamplesEngine' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.161/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.162/src' ].
 
 		spec package: 'GToolkit-Phlow-Extensions' with: [
 			spec requires: #(#GToolkitPhlow #GToolkitExamplesEngine) ].
