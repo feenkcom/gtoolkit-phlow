@@ -55,7 +55,8 @@ ManifestGToolkitPhlowDiff class >> mustNotDependOn [
 
 { #category : #dependencies }
 ManifestGToolkitPhlowDiff class >> mustOnlyDependOn [
-	^ {'Bloc'.
+	^ {
+		'Bloc'.
 		'Bloc-Layout'.
 		'Bloc-Text'.
 		'BlocPac-Geometry'.
@@ -67,5 +68,10 @@ ManifestGToolkitPhlowDiff class >> mustOnlyDependOn [
 		'Collections-Unordered'.
 		'Colors'.
 		'Kernel'.
-		'Text-Diff'}
+	}
+]
+
+{ #category : #testing }
+ManifestGToolkitPhlowDiff class >> shouldValidateBaseline [
+	^ true
 ]
