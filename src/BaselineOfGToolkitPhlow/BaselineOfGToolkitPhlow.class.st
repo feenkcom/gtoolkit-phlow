@@ -31,16 +31,16 @@ BaselineOfGToolkitPhlow >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitStackOverflowUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.85/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.86/src' ].
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.229/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.230/src' ].
 		spec
 			baseline: 'GToolkitPhlowDiff' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.272/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.273/src' ].
 		spec
 			baseline: 'GToolkitPhlowFilter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.272/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.273/src' ].
 
 		spec package: 'GToolkit-Phlow-Model'.
 		spec package: 'GToolkit-Phlow' with: [
