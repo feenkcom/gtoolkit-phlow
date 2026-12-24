@@ -1,8 +1,8 @@
 {
 	"repositories" : {
-		"github://feenkcom/gtoolkit-utility/src" : "v0.9.87",
-		"github://feenkcom/gtoolkit-examples/src" : "v0.8.165",
-		"github://feenkcom/gtoolkit-completer/src" : "v0.9.236",
-		"github://feenkcom/Brick/src" : "v0.9.233"
+		"github://feenkcom/gtoolkit-utility/src" : "v0.9.88",
+		"github://feenkcom/gtoolkit-examples/src" : "v0.8.166",
+		"github://feenkcom/gtoolkit-completer/src" : "v0.9.237",
+		"github://feenkcom/Brick/src" : "v0.9.234"
 	}
 }
