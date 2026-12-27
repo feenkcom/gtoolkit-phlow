@@ -4,7 +4,7 @@ I extend those classes with:
 - {{gtMethod:TGtPhlowSendTransformable>>#send:|label=#selector}}, and
 - {{gtMethod:TGtPhlowSendTransformable>>#sendTool:|label=#selector}}.
 ## Send Example
-In the following example, when the list items are selected (double click), {{gtExample:GtPhlowListViewExamples>>#sendNumberAddition|label}} is added to selected items that are displayed in the next pane: {{gtExample:GtPhlowListViewExamples>>#sendObject_Block|codeExpanded=false|previewExpanded=true}}
+In the following example, when the list items are selected (double click), {{gtExample:GtPhlowListViewExamples>>#sendNumberAddition|label=#printString}} is added to selected items that are displayed in the next pane: {{gtExample:GtPhlowListViewExamples>>#sendObject_Block|codeExpanded=false|previewExpanded=true}}
 ## Send Tool Example
 In the following example, when the list items are selected (double click), a {{gtClass:GtPhlowTool|label=Phlow tool}} is used to display selected items in the next pane: {{gtExample:GtPhlowListViewExamples>>#sendTool|codeExpanded=false|previewExpanded=true}}
 In this case, it is a  {{gtClass:BlElement}} widget that displays selected numbers in the middle. More elaborate and dedicated Phlow tools can be used, see {{gtClass:GtPhlowTool|expanded|show=#gtSubclassesFor:}} subclasses:
