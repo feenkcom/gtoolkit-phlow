@@ -1,5 +1,5 @@
 "
-I export a list, columned list, tree, columned tree or text view as its data when its items are text, and any other view as a picture.
+I export a view as its data when that data is text: the items of a list, columned list, tree or columned tree, or the text of a text view or of a web browser view; I export any other view as a picture.
 "
 Class {
 	#name : #GtPhlowExportAsData,

@@ -1,5 +1,5 @@
 "
-I export every view as a picture, as exporters do by default.
+I export every view as a picture, also a view that has data.
 "
 Class {
 	#name : #GtPhlowExportAsPicture,

@@ -1,5 +1,5 @@
 "
-I am the exported text of a text or text editor view, and the size of the whole text.
+I am the exported text of a view, such as a text or text editor view or a web browser view that shows text, and the size of the whole text.
 "
 Class {
 	#name : #GtPhlowExportedText,

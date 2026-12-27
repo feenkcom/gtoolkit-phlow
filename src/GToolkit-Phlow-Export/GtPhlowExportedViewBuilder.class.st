@@ -1,5 +1,5 @@
 "
-I build the exported view of a Phlow view with my strategy, reading the items and texts through the data sources of Remote Phlow, as far as my limits allow.
+I build the exported view of a local or remote Phlow view with my strategy, as far as my limits allow. I read the items and texts of a view through the data sources of Remote Phlow, or from the declarative stencil that shows it.
 "
 Class {
 	#name : #GtPhlowExportedViewBuilder,

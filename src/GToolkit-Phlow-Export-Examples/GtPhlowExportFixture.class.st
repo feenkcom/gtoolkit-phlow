@@ -1,5 +1,5 @@
 "
-I am an object with one view of each kind that GtPhlowExportExamples and the wiki examples export: lists, tables, trees, texts, element cells, a graphical view and forwards.
+I am an object with one view of each kind that GtPhlowExportExamples and the wiki examples export: lists, tables, trees, texts, element cells, a graphical view, forwards, and views that fail.
 "
 Class {
 	#name : #GtPhlowExportFixture,
