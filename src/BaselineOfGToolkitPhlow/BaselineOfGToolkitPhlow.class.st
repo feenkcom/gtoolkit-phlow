@@ -28,20 +28,24 @@ Class {
 { #category : #baseline }
 BaselineOfGToolkitPhlow >> baseline: spec [
 	<baseline>
-	spec
-		for: #common
-		do: [ spec
+	spec for: #common
+		do: 
+			[spec
 				baseline: 'GToolkitStackOverflowUtility'
-					with: [ spec repository: 'github://feenkcom/gtoolkit-utility:main/src' ];
+					with: [spec repository: 'github://feenkcom/gtoolkit-utility:main/src'];
 				baseline: 'Brick'
-					with: [ spec repository: 'github://feenkcom/Brick:main/src' ];
+					with: [spec repository: 'github://feenkcom/Brick:main/src'];
 				baseline: 'GToolkitPhlowDiff'
-					with: [ spec repository: 'github://feenkcom/gtoolkit-phlow:main/src' ];
+					with: [spec repository: 'github://feenkcom/gtoolkit-phlow:main/src'];
 				baseline: 'GToolkitPhlowFilter'
-					with: [ spec repository: 'github://feenkcom/gtoolkit-phlow:main/src' ].
+					with: [spec repository: 'github://feenkcom/gtoolkit-phlow:main/src'].
 			spec package: 'GToolkit-Phlow-Model'.
-			spec
-				package: 'GToolkit-Phlow'
-				with: [ spec
-						requires: #('GToolkitStackOverflowUtility' 'GToolkit-Phlow-Model' 'GToolkitPhlowDiff' 'GToolkitPhlowFilter' 'Brick') ] ]
+			spec package: 'GToolkit-Phlow'
+				with: 
+					[spec
+						requires: #('GToolkitStackOverflowUtility' 'GToolkit-Phlow-Model' 'GToolkitPhlowDiff' 'GToolkitPhlowFilter' 'Brick')].
+			spec package: 'GToolkit-Phlow-Export'
+				with: [spec requires: #('GToolkit-Phlow')].
+			spec package: 'GToolkit-Phlow-Export-Examples'
+				with: [spec requires: #('GToolkit-Phlow-Export')]]
 ]
