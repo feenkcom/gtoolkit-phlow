@@ -63,12 +63,12 @@ GtPhlowMarkdownWriter >> lines: aCollection note: aNote [
 
 { #category : #writing }
 GtPhlowMarkdownWriter >> markdownOf: anExportedView [
-	^anExportedView acceptVisitor: self
+	^self visit: anExportedView
 ]
 
 { #category : #private }
 GtPhlowMarkdownWriter >> markdownOfCell: anExportedCell [
-	^anExportedCell acceptVisitor: cellWriter
+	^cellWriter visit: anExportedCell
 ]
 
 { #category : #private }

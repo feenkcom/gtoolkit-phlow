@@ -8,6 +8,11 @@ Class {
 }
 
 { #category : #visiting }
+GtPhlowExportedViewVisitor >> visit: anExportedView [
+	^anExportedView acceptVisitor: self
+]
+
+{ #category : #visiting }
 GtPhlowExportedViewVisitor >> visitExportedColumnedTree: anExportedColumnedTree [
 	"A visitor that has no own form for columns writes a columned tree as a tree"
 	^self visitExportedTree: anExportedColumnedTree

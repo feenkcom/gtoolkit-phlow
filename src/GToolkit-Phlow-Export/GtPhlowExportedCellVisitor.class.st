@@ -8,6 +8,11 @@ Class {
 }
 
 { #category : #visiting }
+GtPhlowExportedCellVisitor >> visit: anExportedCell [
+	^anExportedCell acceptVisitor: self
+]
+
+{ #category : #visiting }
 GtPhlowExportedCellVisitor >> visitExportedErrorCell: anExportedErrorCell [
 	^self subclassResponsibility
 ]
