@@ -69,6 +69,12 @@ GtPhlowExportedViewBuilder >> exportedPictureOfElementItemsIn: aView [
 ]
 
 { #category : #building }
+GtPhlowExportedViewBuilder >> exportedPictureOfViewWithoutData: aView [
+	^self exportedPictureOf: aView
+		reason: 'not a list, table, tree or text view'
+]
+
+{ #category : #building }
 GtPhlowExportedViewBuilder >> exportedTableWithPictureCellsOf: aView [
 	"A column whose cells are text gives text cells, any other column picture cells"
 	| dataSource titles |
@@ -94,11 +100,15 @@ GtPhlowExportedViewBuilder >> exportedTableWithPictureCellsOf: aView [
 
 { #category : #building }
 GtPhlowExportedViewBuilder >> exportedTextOf: aView [
-	| string |
-	string := (self phlowDataSourceOf: aView) computeText string.
+	^self
+		exportedTextOfString: (self phlowDataSourceOf: aView) computeText string
+]
+
+{ #category : #building }
+GtPhlowExportedViewBuilder >> exportedTextOfString: aString [
 	^GtPhlowExportedText
-		string: (string first: (string size min: limits maximumTextSize))
-		totalSize: string size
+		string: (aString first: (aString size min: limits maximumTextSize))
+		totalSize: aString size
 ]
 
 { #category : #building }
