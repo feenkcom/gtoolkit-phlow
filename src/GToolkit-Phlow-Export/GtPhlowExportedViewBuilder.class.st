@@ -173,6 +173,29 @@ GtPhlowExportedViewBuilder >> fillTree: anExportedTree withNodesOf: aView [
 	^anExportedTree
 ]
 
+{ #category : #views }
+GtPhlowExportedViewBuilder >> gtLimitsFor: aView [
+	<gtView>
+	^(aView forward)
+		title: 'Limits';
+		question: 'How much of a view does this builder read at most?';
+		priority: 20;
+		object: [limits];
+		view: #gtLimitsFor:
+]
+
+{ #category : #views }
+GtPhlowExportedViewBuilder >> gtStrategyFor: aView [
+	<gtView>
+	^(aView textEditor)
+		title: 'Strategy';
+		question: 'Which strategy decides how views are exported, and what does it do?';
+		priority: 10;
+		text: 
+				[strategy class name asRopedText bold
+					, (String cr , String cr , strategy class comment) asRopedText]
+]
+
 { #category : #limits }
 GtPhlowExportedViewBuilder >> limits [
 	^limits

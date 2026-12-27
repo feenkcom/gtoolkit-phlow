@@ -18,6 +18,17 @@ GtPhlowExportedView >> description [
 	^self subclassResponsibility
 ]
 
+{ #category : #views }
+GtPhlowExportedView >> gtMarkdownFor: aView [
+	<gtView>
+	^(aView textEditor)
+		title: 'Markdown';
+		question: 'How is this exported view written in plain Markdown?';
+		priority: 50;
+		text: 
+				[(GtPhlowMarkdownWriter new markdownOf: self) asRopedText glamorousCodeFont]
+]
+
 { #category : #testing }
 GtPhlowExportedView >> isPicture [
 	^false

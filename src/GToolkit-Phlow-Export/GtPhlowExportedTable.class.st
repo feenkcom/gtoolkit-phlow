@@ -54,6 +54,21 @@ GtPhlowExportedTable >> gtContentFor: aView [
 	^table
 ]
 
+{ #category : #views }
+GtPhlowExportedTable >> gtRowsFor: aView [
+	<gtView>
+	^(aView columnedList)
+		title: 'Rows';
+		question: 'Which rows are exported, each as a row object with its cells?';
+		priority: 20;
+		items: [rows withIndexCollect: [:row :index | index -> row]];
+		column: 'Row'
+			text: [:each | each key]
+			width: 50;
+		column: 'Cells' text: [:each | each value printString];
+		send: [:each | each value]
+]
+
 { #category : #testing }
 GtPhlowExportedTable >> hasPictureCells [
 	^rows anySatisfy: [:each | each hasPictureCells]

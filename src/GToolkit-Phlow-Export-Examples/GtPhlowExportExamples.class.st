@@ -8,6 +8,17 @@ Class {
 }
 
 { #category : #examples }
+GtPhlowExportExamples >> builder [
+	"A builder exports views with its strategy, within its limits"
+	<gtExample>
+	| builder |
+	builder := GtPhlowExportedViewBuilder
+				strategy: GtPhlowExportAsDeclared new.
+	self assert: builder limits maximumRows equals: 100.
+	^builder
+]
+
+{ #category : #examples }
 GtPhlowExportExamples >> chainedForwardedDeclaration [
 	"A forward view to a forward view reads the declaration of each forwarder, as a preview of the wiki does"
 	<gtExample>
