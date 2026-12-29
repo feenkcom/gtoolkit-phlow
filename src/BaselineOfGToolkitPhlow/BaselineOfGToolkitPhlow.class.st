@@ -34,13 +34,13 @@ BaselineOfGToolkitPhlow >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.90/src' ].
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.241/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.242/src' ].
 		spec
 			baseline: 'GToolkitPhlowDiff' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.284/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.285/src' ].
 		spec
 			baseline: 'GToolkitPhlowFilter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.284/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.285/src' ].
 
 		spec package: 'GToolkit-Phlow-Model'.
 		spec package: 'GToolkit-Phlow' with: [
