@@ -66,6 +66,7 @@ ManifestGToolkitPhlowDiff class >> mustOnlyDependOn [
 		'Collections-Sequenceable'.
 		'Collections-Streams'.
 		'Collections-Unordered'.
+		'Collections-Strings'.
 		'Colors'.
 		'Kernel'.
 	}
