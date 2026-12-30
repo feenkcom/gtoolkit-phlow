@@ -71,6 +71,13 @@ ManifestGToolkitPhlowDiff class >> mustOnlyDependOn [
 	}
 ]
 
+{ #category : #dependencies }
+ManifestGToolkitPhlowDiff class >> shouldDependOn [
+	^ {
+		'Collections-Strings'.
+	}
+]
+
 { #category : #testing }
 ManifestGToolkitPhlowDiff class >> shouldValidateBaseline [
 	^ true
