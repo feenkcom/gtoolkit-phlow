@@ -51,6 +51,7 @@ ManifestGToolkitPhlow class >> mustOnlyDependOn [
 		'Kernel-CodeModel'.
 		'Ring-Definitions-Core'.
 		'System-Announcements'.
+		'System-Time'.
 		'Transcript-NonInteractive'.
 	}
 ]

@@ -199,6 +199,12 @@ GtPhlowAbstractTool >> similarToolCopy [
 	^ self shallowCopy postSimilarToolCopy
 ]
 
+{ #category : #'api - accessing' }
+GtPhlowAbstractTool >> simpleToolsDo: aBlock [
+	"Evaluate aBlock with each simple tool I am made of: myself, unless I am a composite tool"
+	aBlock value: self
+]
+
 { #category : #'testing ' }
 GtPhlowAbstractTool >> supportsSelectionHandling [
 	"Indicates whether or not this tool can extract and restore its selection"

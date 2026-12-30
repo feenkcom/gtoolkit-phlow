@@ -144,6 +144,12 @@ GtPhlowCompositeTool >> prepareForReusedNavigation [
 		aTool prepareForReusedNavigation ]
 ]
 
+{ #category : #'api - accessing' }
+GtPhlowCompositeTool >> simpleToolsDo: aBlock [
+	"Evaluate aBlock with each simple tool of my tools, recursively"
+	self tools do: [ :eachTool | eachTool simpleToolsDo: aBlock ]
+]
+
 { #category : #'testing ' }
 GtPhlowCompositeTool >> supportsSelectionHandling [
 	"Composite tools know how to extract and restore the selected tool"
