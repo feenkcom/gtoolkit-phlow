@@ -116,6 +116,12 @@ GtPhlowExplicitCompositeTool >> prepareForReusedNavigation [
 		aTool prepareForReusedNavigation ]
 ]
 
+{ #category : #'api - accessing' }
+GtPhlowExplicitCompositeTool >> simpleToolsDo: aBlock [
+	"Evaluate aBlock with each simple tool of a composite tool created by my stencil, without changing the last composite tool of my element"
+	compositeToolStencil create simpleToolsDo: aBlock
+]
+
 { #category : #testing }
 GtPhlowExplicitCompositeTool >> supportsSelectionHandling [
 	"Indicates whether or not this tool can extract and restore its selection"
