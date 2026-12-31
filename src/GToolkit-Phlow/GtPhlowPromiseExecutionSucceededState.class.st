@@ -28,6 +28,11 @@ GtPhlowPromiseExecutionSucceededState >> resultDescription [
 		do: [ :anError | 'Cannot print the value: ' , anError description ]
 ]
 
+{ #category : #private }
+GtPhlowPromiseExecutionSucceededState >> showsExecutionToolFor: anExecution [
+	^ anExecution showsExecutionToolWithValue
+]
+
 { #category : #accessing }
 GtPhlowPromiseExecutionSucceededState >> value [
 	^ value
