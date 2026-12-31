@@ -7,6 +7,44 @@ Class {
 	#category : #'GToolkit-Phlow-Examples-Execution'
 }
 
+{ #category : #'examples - tool' }
+GtPhlowPromiseExecutionExamples >> closingThePaneTerminatesTheRunningExecution [
+	"The tab of a running execution tells the pane around it about its promise, once: the pane keeps it while it runs and cancels it when the pane is closed"
+
+	<gtExample>
+	<return: #GtPhlowPromiseExecution>
+	| aSemaphore anExecution aTab aPane aHandler aSpace |
+	aSemaphore := Semaphore new.
+	anExecution := (GtPhlowPromiseExecution
+			block: [ aSemaphore wait.
+				42 ])
+			label: 'Gated';
+			yourself.
+	aTab := self tabOf: anExecution.
+	aPane := BlElement new.
+	BrAsyncElementFutureScheduledEventHandler ensureEventHandlerIn: aPane.
+	aHandler := aPane eventDispatcher handlers
+			detect: [ :each | each isKindOf: BrAsyncElementFutureScheduledEventHandler ].
+	aPane addChild: aTab.
+	^ [ anExecution start.
+	self waitUntil: [ anExecution state isRunning ].
+	aSpace := BlSpace new.
+	aSpace root addChild: aPane.
+	aSpace pulse.
+	aSpace pulse.
+	self
+		assert: aHandler pendingFuturePromises asArray
+		equals: {anExecution promise}.
+	aPane removeFromParent.
+	BrWidgetPermanentlyRemovedEvent notifyWithAllChildren: aPane.
+	self waitUntilFinished: anExecution.
+	self
+		assert: anExecution state class
+		equals: GtPhlowPromiseExecutionTerminatedState.
+	self assert: aHandler pendingFuturePromises isEmpty.
+	anExecution ] ensure: [ aSemaphore signal ]
+]
+
 { #category : #'examples - element' }
 GtPhlowPromiseExecutionExamples >> elementOfFinishedExecution [
 	"The element shows the end of the execution until the pane is built again"
