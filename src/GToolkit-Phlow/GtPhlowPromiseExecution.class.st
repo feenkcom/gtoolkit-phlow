@@ -6,6 +6,8 @@ I run a block in a future, by default at {{gtMethod:AsyncFutureExecutionConfigur
 		label: 'Three seconds';
 		start)
 
+{{gtMethod:GtPhlowPromiseExecution>>withoutExecutionToolWithValue}} leaves the inspector on me out after a value, so that the pane shows the value as if it were spawned itself; an error is still followed by it ({{gtMethod:GtPhlowPromiseExecutionExamples>>toolsOfValueWithoutExecutionTool}}).
+
 {{gtMethod:GtPhlowPromiseExecution>>terminate}} cancels the future: {{gtClass:AsyncFutureCancelled}} is signalled in the block, where it runs. A block that catches every error swallows it and goes on. I keep errors, I do not debug them: to debug, run the block with {{gtClass:GtBackgroundProcessExecution}}.
 "
 Class {
@@ -20,7 +22,8 @@ Class {
 		'startTimestamp',
 		'endTimestamp',
 		'state',
-		'announcer'
+		'announcer',
+		'showsExecutionToolWithValue'
 	],
 	#category : #'GToolkit-Phlow-Execution'
 }
@@ -64,6 +67,13 @@ GtPhlowPromiseExecution >> configuration [
 GtPhlowPromiseExecution >> configuration: anAsyncFutureExecutionConfiguration [
 	"Set the configuration of my future; by default the user background priority"
 	configuration := anAsyncFutureExecutionConfiguration
+]
+
+{ #category : #accessing }
+GtPhlowPromiseExecution >> currentTool [
+	"The tool my pane shows in my current state, also what its tab is named after"
+
+	^ state compositeToolFor: self
 ]
 
 { #category : #private }
@@ -135,7 +145,7 @@ GtPhlowPromiseExecution >> gtActionTerminateFor: anAction [
 
 { #category : #'gt-extensions' }
 GtPhlowPromiseExecution >> gtDefaultInspectorTool [
-	^ GtPhlowExplicitCompositeTool new toolStencil: [ state compositeToolFor: self ]
+	^ GtPhlowExplicitCompositeTool new toolStencil: [ self currentTool ]
 ]
 
 { #category : #'gt-extensions' }
@@ -169,7 +179,8 @@ GtPhlowPromiseExecution >> initialize [
 			userBackgroundPriority;
 			yourself.
 	state := GtPhlowPromiseExecutionNotStartedState new.
-	announcer := Announcer new
+	announcer := Announcer new.
+	showsExecutionToolWithValue := true
 ]
 
 { #category : #testing }
@@ -227,6 +238,11 @@ GtPhlowPromiseExecution >> runBlock [
 				ifTrue: [ self finishWith: GtPhlowPromiseExecutionTerminatedState new ] ]
 ]
 
+{ #category : #testing }
+GtPhlowPromiseExecution >> showsExecutionToolWithValue [
+	^ showsExecutionToolWithValue
+]
+
 { #category : #actions }
 GtPhlowPromiseExecution >> start [
 	"Schedule my block in a future, once; answer myself, so that I can be spawned at once. When I am terminated before the future runs, my block does not run"
@@ -273,4 +289,11 @@ GtPhlowPromiseExecution >> terminate [
 	self isFinished ifTrue: [ ^ self ].
 	promise ifNil: [ ^ self finishWith: GtPhlowPromiseExecutionTerminatedState new ].
 	promise cancelHard
+]
+
+{ #category : #accessing }
+GtPhlowPromiseExecution >> withoutExecutionToolWithValue [
+	"Once my block answers a value, my pane shows only the tools of the value, as if the value were spawned itself. An error is still followed by the inspector on me"
+
+	showsExecutionToolWithValue := false
 ]

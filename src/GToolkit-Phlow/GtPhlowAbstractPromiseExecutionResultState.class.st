@@ -11,12 +11,19 @@ Class {
 GtPhlowAbstractPromiseExecutionResultState >> compositeToolFor: anExecution [
 	| aCompositeTool |
 	aCompositeTool := GtPhlowCompositeTool new.
-	self result gtDefaultInspectorTool simpleToolsDo: [ :eachTool | aCompositeTool addTool: eachTool ].
-	aCompositeTool addTool: (self executionInspectorToolFor: anExecution).
+	self result gtDefaultInspectorTool
+		simpleToolsDo: [ :eachTool | aCompositeTool addTool: eachTool ].
+	(self showsExecutionToolFor: anExecution)
+		ifTrue: [ aCompositeTool addTool: (self executionInspectorToolFor: anExecution) ].
 	^ aCompositeTool
 ]
 
 { #category : #accessing }
 GtPhlowAbstractPromiseExecutionResultState >> result [
 	^ self subclassResponsibility
+]
+
+{ #category : #private }
+GtPhlowAbstractPromiseExecutionResultState >> showsExecutionToolFor: anExecution [
+	^ true
 ]

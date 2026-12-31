@@ -481,6 +481,72 @@ GtPhlowPromiseExecutionExamples >> tabOf: anExecution [
 	^ aTab
 ]
 
+{ #category : #'examples - tool' }
+GtPhlowPromiseExecutionExamples >> tabTitleFollowsTheExecution [
+	"The tab names its pane after the tool of the current state, in the tab's own process: the execution with its state while it runs, then the first tool of its value. The title goes before the request to build the pane again, which removes the tab"
+
+	<gtExample>
+	<return: #OrderedCollection>
+	| aSemaphore anExecution aTab aSpace theWishes |
+	aSemaphore := Semaphore new.
+	anExecution := (GtPhlowPromiseExecution
+			block: [ aSemaphore wait.
+				42 ])
+			label: 'Gated';
+			yourself.
+	aTab := self tabOf: anExecution.
+	theWishes := OrderedCollection new.
+	aTab
+		when: GtPhlowChangeTitleWish
+		do: [ :aWish | theWishes add: aWish label asString ].
+	aTab when: GtPhlowToolUpdateWish do: [ :aWish | theWishes add: #toolUpdate ].
+	^ [ anExecution start.
+	self waitUntil: [ anExecution state isRunning ].
+	self assert: theWishes isEmpty.
+	aSpace := BlSpace new.
+	aSpace root addChild: aTab.
+	aSpace pulse.
+	self assert: theWishes notEmpty.
+	self assert: (theWishes allSatisfy: [ :each | each = 'Gated (Running)' ]).
+	theWishes removeAll.
+	aSemaphore signal.
+	self waitUntilFinished: anExecution.
+	aSpace pulse.
+	self
+		assert: theWishes asArray
+		equals: {42 gtDefaultInspectorTool title.
+				#toolUpdate}.
+	theWishes ] ensure: [ aSemaphore signal ]
+]
+
+{ #category : #'examples - tool' }
+GtPhlowPromiseExecutionExamples >> tabTitleOfFailedExecution [
+	"An error is a result too: the tab names its pane after the first tool of the error"
+
+	<gtExample>
+	<return: #OrderedCollection>
+	| anExecution aTab aSpace theTitles |
+	anExecution := (GtPhlowPromiseExecution block: [ 1 / 0 ])
+			label: 'Divide';
+			yourself.
+	aTab := self tabOf: anExecution.
+	theTitles := OrderedCollection new.
+	aTab
+		when: GtPhlowChangeTitleWish
+		do: [ :aWish | theTitles add: aWish label asString ].
+	anExecution start.
+	self waitUntilFinished: anExecution.
+	aSpace := BlSpace new.
+	aSpace root addChild: aTab.
+	aSpace pulse.
+	self assert: theTitles notEmpty.
+	self
+		assert: (theTitles
+				allSatisfy: [ :each | each = anExecution state result gtDefaultInspectorTool title ]).
+	self assert: (theTitles first includesSubstring: 'ZeroDivide').
+	^ theTitles
+]
+
 { #category : #private }
 GtPhlowPromiseExecutionExamples >> tabsIn: anElement [
 	^ (anElement query // BrTab) all select: [ :eachTab | eachTab phlow isToolLabel ]
@@ -638,6 +704,33 @@ GtPhlowPromiseExecutionExamples >> toolsOfTerminatedExecution [
 	self assert: theTools first class equals: GtInspectorTool.
 	self assert: theTools first object equals: anExecution.
 	^ theTools
+]
+
+{ #category : #'examples - tool' }
+GtPhlowPromiseExecutionExamples >> toolsOfValueWithoutExecutionTool [
+	"Without the Execution tool for a value, the pane of a succeeded execution has only the tools of its value, as when the value itself is spawned. An error is still followed by the Execution tool"
+
+	<gtExample>
+	<return: #GtPhlowPromiseExecution>
+	| aValue anExecution aFailedExecution |
+	aValue := GtPhlowPromiseExecutionStateChanged.
+	anExecution := (GtPhlowPromiseExecution block: [ aValue ])
+			withoutExecutionToolWithValue;
+			start.
+	aFailedExecution := (GtPhlowPromiseExecution block: [ 1 / 0 ])
+			withoutExecutionToolWithValue;
+			start.
+	self waitUntilFinished: anExecution.
+	self waitUntilFinished: aFailedExecution.
+	self
+		assert: (self toolNamesOf: anExecution currentTool)
+		equals: (self toolNamesOf: aValue gtDefaultInspectorTool).
+	self
+		assert: ((self toolNamesOf: anExecution currentTool) includes: 'Execution') not.
+	self
+		assert: (self toolNamesOf: aFailedExecution currentTool) last
+		equals: 'Execution'.
+	^ anExecution
 ]
 
 { #category : #private }
