@@ -10,10 +10,10 @@ BaselineOfGToolkitPhlowFilter >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.244/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.245/src' ].
 		spec
 			baseline: 'GToolkitCompleter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.247/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-completer:v0.9.248/src' ].
 
 		spec package: 'GToolkit-Phlow-Filters' with: [
 			spec requires: #(#Brick #GToolkitCompleter) ].
